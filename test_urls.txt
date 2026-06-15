@@ -1,0 +1,5 @@
+# Mixed test: hits httpbin.org endpoints to exercise PASS/FAIL paths
+https://source.example/html
+https://source.example/status/200
+https://source.example/status/404
+https://source.example/status/500

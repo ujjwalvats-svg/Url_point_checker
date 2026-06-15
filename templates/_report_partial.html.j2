@@ -1,0 +1,48 @@
+<section class="summary">
+  <div class="card"><div class="label">Total</div><div class="value">{{ total }}</div></div>
+  <div class="card pass"><div class="label">Pass</div><div class="value">{{ passed }}</div></div>
+  <div class="card fail"><div class="label">Fail</div><div class="value">{{ failed }}</div></div>
+  <div class="card rate"><div class="label">Pass rate</div><div class="value">{{ pass_rate }}%</div></div>
+</section>
+
+<div class="filters">
+  <button class="filter-btn active" data-filter="ALL">All ({{ total }})</button>
+  <button class="filter-btn" data-filter="PASS">Pass ({{ passed }})</button>
+  <button class="filter-btn" data-filter="FAIL">Fail ({{ failed }})</button>
+</div>
+
+<table class="report">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Source URL</th>
+      <th>Target URL</th>
+      <th>Status</th>
+      <th>Result</th>
+      <th>Reason</th>
+      <th>Time (ms)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in results %}
+    <tr data-result="{{ r.result }}">
+      <td>{{ loop.index }}</td>
+      <td class="url"><a href="{{ r.source_url }}" target="_blank" rel="noopener">{{ r.source_url }}</a></td>
+      <td class="url">
+        {% if r.target_url %}
+          <a href="{{ r.target_url }}" target="_blank" rel="noopener">{{ r.target_url }}</a>
+          {% if r.final_url and r.final_url != r.target_url %}
+            <br><small>&rarr; {{ r.final_url }}</small>
+          {% endif %}
+        {% else %}
+          &mdash;
+        {% endif %}
+      </td>
+      <td class="status">{{ r.status_code if r.status_code is not none else "—" }}</td>
+      <td><span class="pill {{ 'pass' if r.result == 'PASS' else 'fail' }}">{{ r.result }}</span></td>
+      <td class="reason">{{ r.reason }}</td>
+      <td>{{ r.elapsed_ms }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

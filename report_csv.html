@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>URL Endpoint Parity Report</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    color: #1f2a37;
+  }
+  header {
+    background: #111827;
+    color: #f9fafb;
+    padding: 24px 32px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 20px; }
+  header .meta { font-size: 13px; opacity: 0.85; line-height: 1.6; }
+  .summary {
+    display: flex;
+    gap: 16px;
+    padding: 20px 32px;
+    flex-wrap: wrap;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 20px;
+    min-width: 120px;
+  }
+  .card .label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card .value { font-size: 22px; font-weight: 600; margin-top: 2px; }
+  .card.pass .value { color: #047857; }
+  .card.fail .value { color: #b91c1c; }
+  .card.rate .value { color: #1d4ed8; }
+  .filters {
+    padding: 14px 32px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    gap: 8px;
+  }
+  .filter-btn {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .filter-btn.active { background: #111827; color: #fff; border-color: #111827; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { padding: 10px 14px; text-align: left; font-size: 13px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+  th { background: #f9fafb; font-weight: 600; position: sticky; top: 0; }
+  td.url { word-break: break-all; max-width: 380px; }
+  td.url a { color: #1d4ed8; text-decoration: none; }
+  td.url a:hover { text-decoration: underline; }
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .pill.pass { background: #d1fae5; color: #047857; }
+  .pill.fail { background: #fee2e2; color: #b91c1c; }
+  tr[data-result="FAIL"] td { background: #fef2f2; }
+  tr.hidden { display: none; }
+  td.reason { color: #374151; }
+  td.status { font-family: ui-monospace, monospace; }
+  footer { padding: 18px 32px; font-size: 12px; color: #6b7280; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>URL Endpoint Parity Report</h1>
+  <div class="meta">
+    Generated: 2026-04-24 12:56:39<br>
+    Target base: <code>https://httpbin.org</code><br>
+    Input file: <code>test_urls.csv</code>
+  </div>
+</header>
+
+<section class="summary">
+  <div class="card"><div class="label">Total</div><div class="value">2</div></div>
+  <div class="card pass"><div class="label">Pass</div><div class="value">1</div></div>
+  <div class="card fail"><div class="label">Fail</div><div class="value">1</div></div>
+  <div class="card rate"><div class="label">Pass rate</div><div class="value">50.0%</div></div>
+</section>
+
+<div class="filters">
+  <button class="filter-btn active" data-filter="ALL">All (2)</button>
+  <button class="filter-btn" data-filter="PASS">Pass (1)</button>
+  <button class="filter-btn" data-filter="FAIL">Fail (1)</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Source URL</th>
+      <th>Target URL</th>
+      <th>Status</th>
+      <th>Result</th>
+      <th>Reason</th>
+      <th>Time (ms)</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr data-result="FAIL">
+      <td>1</td>
+      <td class="url"><a href="https://source.example/status/404" target="_blank" rel="noopener">https://source.example/status/404</a></td>
+      <td class="url">
+        
+          <a href="https://httpbin.org/status/404" target="_blank" rel="noopener">https://httpbin.org/status/404</a>
+          
+        
+      </td>
+      <td class="status">404</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="reason">HTTP 404</td>
+      <td>1255</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>2</td>
+      <td class="url"><a href="https://source.example/html" target="_blank" rel="noopener">https://source.example/html</a></td>
+      <td class="url">
+        
+          <a href="https://httpbin.org/html" target="_blank" rel="noopener">https://httpbin.org/html</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1286</td>
+    </tr>
+    
+  </tbody>
+</table>
+
+<footer>URL Endpoint Parity Checker &middot; self-contained HTML report</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('tbody tr');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      rows.forEach(row => {
+        if (filter === 'ALL' || row.dataset.result === filter) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

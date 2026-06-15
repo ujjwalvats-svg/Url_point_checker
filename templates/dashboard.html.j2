@@ -1,0 +1,85 @@
+{% extends "base.html.j2" %}
+
+{% block title %}Dashboard · URL Endpoint Parity Checker{% endblock %}
+
+{% block content %}
+<section class="card-box">
+  <h2 style="margin-top:0">New check run</h2>
+
+  {% if errors %}
+  <div class="errors">
+    <ul>
+      {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <form class="run-form" method="post" action="{{ url_for('create_run') }}">
+    <div class="row">
+      <div>
+        <label for="source_base">Source URL (your site / origin)</label>
+        <input id="source_base" name="source_base" type="url" required
+               placeholder="https://bblunt.com"
+               value="{{ form.source_base or '' }}">
+      </div>
+      <div>
+        <label for="target_base">Target URL (site to check against)</label>
+        <input id="target_base" name="target_base" type="url" required
+               placeholder="https://oursite.com"
+               value="{{ form.target_base or '' }}">
+      </div>
+    </div>
+    <div>
+      <label for="urls">URLs to check (one full URL per line)</label>
+      <textarea id="urls" name="urls" required
+                placeholder="https://bblunt.com/collections/shampoo&#10;https://bblunt.com/products/test123">{{ form.urls or '' }}</textarea>
+    </div>
+    <button class="primary" type="submit">Run checks</button>
+  </form>
+</section>
+
+<section>
+  <h2>Report history</h2>
+  {% if runs %}
+  <table class="history">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Created</th>
+        <th>Source &rarr; Target</th>
+        <th>Status</th>
+        <th>Total</th>
+        <th>Pass</th>
+        <th>Fail</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in runs %}
+      <tr>
+        <td><a href="{{ url_for('view_run', run_id=r.id) }}">#{{ r.id }}</a></td>
+        <td>{{ r.created_at }}</td>
+        <td class="url">
+          <code>{{ r.source_base }}</code><br>
+          &rarr; <code>{{ r.target_base }}</code>
+        </td>
+        <td><span class="pill {{ r.status }}">{{ r.status }}</span></td>
+        <td>{{ r.total if r.total is not none else '—' }}</td>
+        <td>{{ r.passed if r.passed is not none else '—' }}</td>
+        <td>{{ r.failed if r.failed is not none else '—' }}</td>
+        <td>
+          <form method="post" action="{{ url_for('delete_run', run_id=r.id) }}"
+                onsubmit="return confirm('Delete run #{{ r.id }}?');"
+                style="display:inline">
+            <button class="danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="card-box empty">No runs yet — submit the form above to start your first check.</div>
+  {% endif %}
+</section>
+{% endblock %}

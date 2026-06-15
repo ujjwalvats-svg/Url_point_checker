@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>URL Endpoint Parity Report</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    color: #1f2a37;
+  }
+  header {
+    background: #111827;
+    color: #f9fafb;
+    padding: 24px 32px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 20px; }
+  header .meta { font-size: 13px; opacity: 0.85; line-height: 1.6; }
+  .summary {
+    display: flex;
+    gap: 16px;
+    padding: 20px 32px;
+    flex-wrap: wrap;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 20px;
+    min-width: 120px;
+  }
+  .card .label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card .value { font-size: 22px; font-weight: 600; margin-top: 2px; }
+  .card.pass .value { color: #047857; }
+  .card.fail .value { color: #b91c1c; }
+  .card.rate .value { color: #1d4ed8; }
+  .filters {
+    padding: 14px 32px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    gap: 8px;
+  }
+  .filter-btn {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .filter-btn.active { background: #111827; color: #fff; border-color: #111827; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { padding: 10px 14px; text-align: left; font-size: 13px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+  th { background: #f9fafb; font-weight: 600; position: sticky; top: 0; }
+  td.url { word-break: break-all; max-width: 380px; }
+  td.url a { color: #1d4ed8; text-decoration: none; }
+  td.url a:hover { text-decoration: underline; }
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .pill.pass { background: #d1fae5; color: #047857; }
+  .pill.fail { background: #fee2e2; color: #b91c1c; }
+  tr[data-result="FAIL"] td { background: #fef2f2; }
+  tr.hidden { display: none; }
+  td.reason { color: #374151; }
+  td.status { font-family: ui-monospace, monospace; }
+  footer { padding: 18px 32px; font-size: 12px; color: #6b7280; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>URL Endpoint Parity Report</h1>
+  <div class="meta">
+    Generated: 2026-04-24 13:04:43<br>
+    Target base: <code>https://prod-bblunt-v4.gokwik.in</code><br>
+    Input file: <code>sample_urls.txt</code>
+  </div>
+</header>
+
+<section class="summary">
+  <div class="card"><div class="label">Total</div><div class="value">77</div></div>
+  <div class="card pass"><div class="label">Pass</div><div class="value">72</div></div>
+  <div class="card fail"><div class="label">Fail</div><div class="value">5</div></div>
+  <div class="card rate"><div class="label">Pass rate</div><div class="value">93.5%</div></div>
+</section>
+
+<div class="filters">
+  <button class="filter-btn active" data-filter="ALL">All (77)</button>
+  <button class="filter-btn" data-filter="PASS">Pass (72)</button>
+  <button class="filter-btn" data-filter="FAIL">Fail (5)</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Source URL</th>
+      <th>Target URL</th>
+      <th>Status</th>
+      <th>Result</th>
+      <th>Reason</th>
+      <th>Time (ms)</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+    <tr data-result="FAIL">
+      <td>1</td>
+      <td class="url"><a href="https://bblunt.com/blogs/news" target="_blank" rel="noopener">https://bblunt.com/blogs/news</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/blogs/news" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/blogs/news</a>
+          
+        
+      </td>
+      <td class="status">404</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="reason">HTTP 404</td>
+      <td>532</td>
+    </tr>
+    
+    <tr data-result="FAIL">
+      <td>2</td>
+      <td class="url"><a href="https://bblunt.com/cart" target="_blank" rel="noopener">https://bblunt.com/cart</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/cart" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/cart</a>
+          
+        
+      </td>
+      <td class="status">404</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="reason">HTTP 404</td>
+      <td>92</td>
+    </tr>
+    
+    <tr data-result="FAIL">
+      <td>3</td>
+      <td class="url"><a href="https://bblunt.com/search" target="_blank" rel="noopener">https://bblunt.com/search</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/search" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/search</a>
+          
+        
+      </td>
+      <td class="status">404</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="reason">HTTP 404</td>
+      <td>85</td>
+    </tr>
+    
+    <tr data-result="FAIL">
+      <td>4</td>
+      <td class="url"><a href="https://bbluntsalons.co.in/salon-locator" target="_blank" rel="noopener">https://bbluntsalons.co.in/salon-locator</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/salon-locator" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/salon-locator</a>
+          
+        
+      </td>
+      <td class="status">404</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="reason">HTTP 404</td>
+      <td>132</td>
+    </tr>
+    
+    <tr data-result="FAIL">
+      <td>5</td>
+      <td class="url"><a href="https://support.bblunt.com/support/home" target="_blank" rel="noopener">https://support.bblunt.com/support/home</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/support/home" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/support/home</a>
+          
+        
+      </td>
+      <td class="status">404</td>
+      <td><span class="pill fail">FAIL</span></td>
+      <td class="reason">HTTP 404</td>
+      <td>176</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>6</td>
+      <td class="url"><a href="https://bblunt.com/account" target="_blank" rel="noopener">https://bblunt.com/account</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/account" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/account</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>134</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>7</td>
+      <td class="url"><a href="https://bblunt.com/account/addresses" target="_blank" rel="noopener">https://bblunt.com/account/addresses</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/account/addresses" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/account/addresses</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>558</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>8</td>
+      <td class="url"><a href="https://bblunt.com/collections/advanced-smoothening" target="_blank" rel="noopener">https://bblunt.com/collections/advanced-smoothening</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/advanced-smoothening" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/advanced-smoothening</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1205</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>9</td>
+      <td class="url"><a href="https://bblunt.com/collections/all" target="_blank" rel="noopener">https://bblunt.com/collections/all</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/all" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/all</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>2066</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>10</td>
+      <td class="url"><a href="https://bblunt.com/collections/anti-dandruff" target="_blank" rel="noopener">https://bblunt.com/collections/anti-dandruff</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/anti-dandruff" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/anti-dandruff</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>908</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>11</td>
+      <td class="url"><a href="https://bblunt.com/collections/bestseller" target="_blank" rel="noopener">https://bblunt.com/collections/bestseller</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/bestseller" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/bestseller</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1831</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>12</td>
+      <td class="url"><a href="https://bblunt.com/collections/colour-bundles" target="_blank" rel="noopener">https://bblunt.com/collections/colour-bundles</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/colour-bundles" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/colour-bundles</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1148</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>13</td>
+      <td class="url"><a href="https://bblunt.com/collections/colour-protect" target="_blank" rel="noopener">https://bblunt.com/collections/colour-protect</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/colour-protect" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/colour-protect</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>748</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>14</td>
+      <td class="url"><a href="https://bblunt.com/collections/combos" target="_blank" rel="noopener">https://bblunt.com/collections/combos</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/combos" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/combos</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1697</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>15</td>
+      <td class="url"><a href="https://bblunt.com/collections/conditioner" target="_blank" rel="noopener">https://bblunt.com/collections/conditioner</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/conditioner" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/conditioner</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1608</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>16</td>
+      <td class="url"><a href="https://bblunt.com/collections/curly-hair" target="_blank" rel="noopener">https://bblunt.com/collections/curly-hair</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/curly-hair" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/curly-hair</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1221</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>17</td>
+      <td class="url"><a href="https://bblunt.com/collections/damaged-hair" target="_blank" rel="noopener">https://bblunt.com/collections/damaged-hair</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/damaged-hair" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/damaged-hair</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>776</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>18</td>
+      <td class="url"><a href="https://bblunt.com/collections/dry-hair" target="_blank" rel="noopener">https://bblunt.com/collections/dry-hair</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/dry-hair" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/dry-hair</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>578</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>19</td>
+      <td class="url"><a href="https://bblunt.com/collections/hair-care" target="_blank" rel="noopener">https://bblunt.com/collections/hair-care</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/hair-care" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/hair-care</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>957</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>20</td>
+      <td class="url"><a href="https://bblunt.com/collections/hair-colour" target="_blank" rel="noopener">https://bblunt.com/collections/hair-colour</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/hair-colour" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/hair-colour</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1076</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>21</td>
+      <td class="url"><a href="https://bblunt.com/collections/hair-colour-shampoo" target="_blank" rel="noopener">https://bblunt.com/collections/hair-colour-shampoo</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/hair-colour-shampoo" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/hair-colour-shampoo</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>422</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>22</td>
+      <td class="url"><a href="https://bblunt.com/collections/hair-mask" target="_blank" rel="noopener">https://bblunt.com/collections/hair-mask</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/hair-mask" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/hair-mask</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1595</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>23</td>
+      <td class="url"><a href="https://bblunt.com/collections/hair-styling" target="_blank" rel="noopener">https://bblunt.com/collections/hair-styling</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/hair-styling" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/hair-styling</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>664</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>24</td>
+      <td class="url"><a href="https://bblunt.com/collections/hairfall" target="_blank" rel="noopener">https://bblunt.com/collections/hairfall</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/hairfall" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/hairfall</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1304</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>25</td>
+      <td class="url"><a href="https://bblunt.com/collections/heat-protection" target="_blank" rel="noopener">https://bblunt.com/collections/heat-protection</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/heat-protection" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/heat-protection</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1095</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>26</td>
+      <td class="url"><a href="https://bblunt.com/collections/intense-shine" target="_blank" rel="noopener">https://bblunt.com/collections/intense-shine</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/intense-shine" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/intense-shine</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>978</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>27</td>
+      <td class="url"><a href="https://bblunt.com/collections/kits" target="_blank" rel="noopener">https://bblunt.com/collections/kits</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/kits" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/kits</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1897</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>28</td>
+      <td class="url"><a href="https://bblunt.com/collections/new-launches" target="_blank" rel="noopener">https://bblunt.com/collections/new-launches</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/new-launches" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/new-launches</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1491</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>29</td>
+      <td class="url"><a href="https://bblunt.com/collections/salon-secret" target="_blank" rel="noopener">https://bblunt.com/collections/salon-secret</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/salon-secret" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/salon-secret</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1142</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>30</td>
+      <td class="url"><a href="https://bblunt.com/collections/scalp-hair-tonics" target="_blank" rel="noopener">https://bblunt.com/collections/scalp-hair-tonics</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/scalp-hair-tonics" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/scalp-hair-tonics</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1258</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>31</td>
+      <td class="url"><a href="https://bblunt.com/collections/serum" target="_blank" rel="noopener">https://bblunt.com/collections/serum</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/serum" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/serum</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1886</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>32</td>
+      <td class="url"><a href="https://bblunt.com/collections/shampoo" target="_blank" rel="noopener">https://bblunt.com/collections/shampoo</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/shampoo" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/shampoo</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1919</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>33</td>
+      <td class="url"><a href="https://bblunt.com/collections/sprays" target="_blank" rel="noopener">https://bblunt.com/collections/sprays</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/collections/sprays" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/collections/sprays</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>797</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>34</td>
+      <td class="url"><a href="https://bblunt.com/pages/about-us" target="_blank" rel="noopener">https://bblunt.com/pages/about-us</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/pages/about-us" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/pages/about-us</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>232</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>35</td>
+      <td class="url"><a href="https://bblunt.com/pages/bau-offer-page" target="_blank" rel="noopener">https://bblunt.com/pages/bau-offer-page</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/pages/bau-offer-page" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/pages/bau-offer-page</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>566</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>36</td>
+      <td class="url"><a href="https://bblunt.com/pages/orders" target="_blank" rel="noopener">https://bblunt.com/pages/orders</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/pages/orders" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/pages/orders</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>230</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>37</td>
+      <td class="url"><a href="https://bblunt.com/pages/privacy-policy" target="_blank" rel="noopener">https://bblunt.com/pages/privacy-policy</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/pages/privacy-policy" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/pages/privacy-policy</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>228</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>38</td>
+      <td class="url"><a href="https://bblunt.com/pages/return-policy" target="_blank" rel="noopener">https://bblunt.com/pages/return-policy</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/pages/return-policy" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/pages/return-policy</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>140</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>39</td>
+      <td class="url"><a href="https://bblunt.com/pages/shine-squad-bb30-offer" target="_blank" rel="noopener">https://bblunt.com/pages/shine-squad-bb30-offer</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/pages/shine-squad-bb30-offer" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/pages/shine-squad-bb30-offer</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>446</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>40</td>
+      <td class="url"><a href="https://bblunt.com/pages/shine-squad-get999" target="_blank" rel="noopener">https://bblunt.com/pages/shine-squad-get999</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/pages/shine-squad-get999" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/pages/shine-squad-get999</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>303</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>41</td>
+      <td class="url"><a href="https://bblunt.com/pages/terms-and-conditions" target="_blank" rel="noopener">https://bblunt.com/pages/terms-and-conditions</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/pages/terms-and-conditions" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/pages/terms-and-conditions</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>248</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>42</td>
+      <td class="url"><a href="https://bblunt.com/products/7-in-1-repair-revive-hair-mask-for-upto-100-damage-repair-250g" target="_blank" rel="noopener">https://bblunt.com/products/7-in-1-repair-revive-hair-mask-for-upto-100-damage-repair-250g</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/7-in-1-repair-revive-hair-mask-for-upto-100-damage-repair-250g" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/7-in-1-repair-revive-hair-mask-for-upto-100-damage-repair-250g</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>670</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>43</td>
+      <td class="url"><a href="https://bblunt.com/products/7-in-1-repair-revive-shampoo-for-upto-100-damage-repair-300ml" target="_blank" rel="noopener">https://bblunt.com/products/7-in-1-repair-revive-shampoo-for-upto-100-damage-repair-300ml</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/7-in-1-repair-revive-shampoo-for-upto-100-damage-repair-300ml" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/7-in-1-repair-revive-shampoo-for-upto-100-damage-repair-300ml</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>612</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>44</td>
+      <td class="url"><a href="https://bblunt.com/products/advanced-smoothening-conditioner-with-keratin-hyaluronic-acid-250-g" target="_blank" rel="noopener">https://bblunt.com/products/advanced-smoothening-conditioner-with-keratin-hyaluronic-acid-250-g</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-conditioner-with-keratin-hyaluronic-acid-250-g" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-conditioner-with-keratin-hyaluronic-acid-250-g</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>480</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>45</td>
+      <td class="url"><a href="https://bblunt.com/products/advanced-smoothening-duo" target="_blank" rel="noopener">https://bblunt.com/products/advanced-smoothening-duo</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-duo" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-duo</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>368</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>46</td>
+      <td class="url"><a href="https://bblunt.com/products/advanced-smoothening-heat-hair-spa-mask-with-keratin-hyaluronic-acid-70g" target="_blank" rel="noopener">https://bblunt.com/products/advanced-smoothening-heat-hair-spa-mask-with-keratin-hyaluronic-acid-70g</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-heat-hair-spa-mask-with-keratin-hyaluronic-acid-70g" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-heat-hair-spa-mask-with-keratin-hyaluronic-acid-70g</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>441</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>47</td>
+      <td class="url"><a href="https://bblunt.com/products/advanced-smoothening-heat-hair-spa-mask-with-keratin-hyaluronic-acid-70g-pack-of-2" target="_blank" rel="noopener">https://bblunt.com/products/advanced-smoothening-heat-hair-spa-mask-with-keratin-hyaluronic-acid-70g-pack-of-2</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-heat-hair-spa-mask-with-keratin-hyaluronic-acid-70g-pack-of-2" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-heat-hair-spa-mask-with-keratin-hyaluronic-acid-70g-pack-of-2</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>539</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>48</td>
+      <td class="url"><a href="https://bblunt.com/products/advanced-smoothening-heat-hair-spa-mask-with-keratin-hyaluronic-acid-70g-pack-of-3" target="_blank" rel="noopener">https://bblunt.com/products/advanced-smoothening-heat-hair-spa-mask-with-keratin-hyaluronic-acid-70g-pack-of-3</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-heat-hair-spa-mask-with-keratin-hyaluronic-acid-70g-pack-of-3" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-heat-hair-spa-mask-with-keratin-hyaluronic-acid-70g-pack-of-3</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>717</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>49</td>
+      <td class="url"><a href="https://bblunt.com/products/advanced-smoothening-serum-cream-with-keratin-hyaluronic-acid-200-ml" target="_blank" rel="noopener">https://bblunt.com/products/advanced-smoothening-serum-cream-with-keratin-hyaluronic-acid-200-ml</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-serum-cream-with-keratin-hyaluronic-acid-200-ml" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-serum-cream-with-keratin-hyaluronic-acid-200-ml</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>411</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>50</td>
+      <td class="url"><a href="https://bblunt.com/products/advanced-smoothening-shampoo-with-keratin-hyaluronic-acid-300ml" target="_blank" rel="noopener">https://bblunt.com/products/advanced-smoothening-shampoo-with-keratin-hyaluronic-acid-300ml</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-shampoo-with-keratin-hyaluronic-acid-300ml" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-shampoo-with-keratin-hyaluronic-acid-300ml</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1179</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>51</td>
+      <td class="url"><a href="https://bblunt.com/products/advanced-smoothening-straight-hair-must-haves" target="_blank" rel="noopener">https://bblunt.com/products/advanced-smoothening-straight-hair-must-haves</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-straight-hair-must-haves" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-straight-hair-must-haves</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>726</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>52</td>
+      <td class="url"><a href="https://bblunt.com/products/advanced-smoothening-trio" target="_blank" rel="noopener">https://bblunt.com/products/advanced-smoothening-trio</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-trio" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/advanced-smoothening-trio</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>493</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>53</td>
+      <td class="url"><a href="https://bblunt.com/products/anti-dandruff-shampoo-for-a-clear-healthy-scalp-300-ml" target="_blank" rel="noopener">https://bblunt.com/products/anti-dandruff-shampoo-for-a-clear-healthy-scalp-300-ml</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/anti-dandruff-shampoo-for-a-clear-healthy-scalp-300-ml" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/anti-dandruff-shampoo-for-a-clear-healthy-scalp-300-ml</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>847</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>54</td>
+      <td class="url"><a href="https://bblunt.com/products/bblunt-3-step-intense-moisture-combo-intense-moisture-shampoo-intense-moisture-conditioner-intense-moisture-heat-hair-spa-mask" target="_blank" rel="noopener">https://bblunt.com/products/bblunt-3-step-intense-moisture-combo-intense-moisture-shampoo-intense-moisture-conditioner-intense-moisture-heat-hair-spa-mask</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/bblunt-3-step-intense-moisture-combo-intense-moisture-shampoo-intense-moisture-conditioner-intense-moisture-heat-hair-spa-mask" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/bblunt-3-step-intense-moisture-combo-intense-moisture-shampoo-intense-moisture-conditioner-intense-moisture-heat-hair-spa-mask</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>499</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>55</td>
+      <td class="url"><a href="https://bblunt.com/products/bblunt-dry-hair-care-combo-intense-moisture-shampoo-intense-moisture-conditioner-intense-moisture-hair-mask" target="_blank" rel="noopener">https://bblunt.com/products/bblunt-dry-hair-care-combo-intense-moisture-shampoo-intense-moisture-conditioner-intense-moisture-hair-mask</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/bblunt-dry-hair-care-combo-intense-moisture-shampoo-intense-moisture-conditioner-intense-moisture-hair-mask" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/bblunt-dry-hair-care-combo-intense-moisture-shampoo-intense-moisture-conditioner-intense-moisture-hair-mask</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>453</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>56</td>
+      <td class="url"><a href="https://bblunt.com/products/bblunt-hydrated-happy-hair-combo-intense-moisture-shampoo-intense-moisture-hair-mask" target="_blank" rel="noopener">https://bblunt.com/products/bblunt-hydrated-happy-hair-combo-intense-moisture-shampoo-intense-moisture-hair-mask</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/bblunt-hydrated-happy-hair-combo-intense-moisture-shampoo-intense-moisture-hair-mask" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/bblunt-hydrated-happy-hair-combo-intense-moisture-shampoo-intense-moisture-hair-mask</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>485</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>57</td>
+      <td class="url"><a href="https://bblunt.com/products/daily-intense-moisture-duo" target="_blank" rel="noopener">https://bblunt.com/products/daily-intense-moisture-duo</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/daily-intense-moisture-duo" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/daily-intense-moisture-duo</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>259</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>58</td>
+      <td class="url"><a href="https://bblunt.com/products/hair-fall-control-combo" target="_blank" rel="noopener">https://bblunt.com/products/hair-fall-control-combo</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-combo" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-combo</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>524</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>59</td>
+      <td class="url"><a href="https://bblunt.com/products/hair-fall-control-conditioner-for-stronger-hair-250-g" target="_blank" rel="noopener">https://bblunt.com/products/hair-fall-control-conditioner-for-stronger-hair-250-g</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-conditioner-for-stronger-hair-250-g" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-conditioner-for-stronger-hair-250-g</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>409</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>60</td>
+      <td class="url"><a href="https://bblunt.com/products/hair-fall-control-hair-mask-with-pea-protein-caffeine-for-stronger-hair-250-g" target="_blank" rel="noopener">https://bblunt.com/products/hair-fall-control-hair-mask-with-pea-protein-caffeine-for-stronger-hair-250-g</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-hair-mask-with-pea-protein-caffeine-for-stronger-hair-250-g" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-hair-mask-with-pea-protein-caffeine-for-stronger-hair-250-g</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>578</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>61</td>
+      <td class="url"><a href="https://bblunt.com/products/hair-fall-control-heat-hair-spa-mask-with-pea-protein-caffeine-for-salon-like-hair-spa-at-home-70-g" target="_blank" rel="noopener">https://bblunt.com/products/hair-fall-control-heat-hair-spa-mask-with-pea-protein-caffeine-for-salon-like-hair-spa-at-home-70-g</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-heat-hair-spa-mask-with-pea-protein-caffeine-for-salon-like-hair-spa-at-home-70-g" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-heat-hair-spa-mask-with-pea-protein-caffeine-for-salon-like-hair-spa-at-home-70-g</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>564</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>62</td>
+      <td class="url"><a href="https://bblunt.com/products/hair-fall-control-kit" target="_blank" rel="noopener">https://bblunt.com/products/hair-fall-control-kit</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-kit" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-kit</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>490</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>63</td>
+      <td class="url"><a href="https://bblunt.com/products/hair-fall-control-scalp-hair-tonic-50-ml" target="_blank" rel="noopener">https://bblunt.com/products/hair-fall-control-scalp-hair-tonic-50-ml</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-scalp-hair-tonic-50-ml" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-scalp-hair-tonic-50-ml</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>344</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>64</td>
+      <td class="url"><a href="https://bblunt.com/products/hair-fall-control-shampoo-conditioner-combo-for-stronger-hair" target="_blank" rel="noopener">https://bblunt.com/products/hair-fall-control-shampoo-conditioner-combo-for-stronger-hair</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-shampoo-conditioner-combo-for-stronger-hair" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-shampoo-conditioner-combo-for-stronger-hair</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>496</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>65</td>
+      <td class="url"><a href="https://bblunt.com/products/hair-fall-control-shampoo-with-pea-protein-caffeine-for-stronger-hair-300-ml" target="_blank" rel="noopener">https://bblunt.com/products/hair-fall-control-shampoo-with-pea-protein-caffeine-for-stronger-hair-300-ml</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-shampoo-with-pea-protein-caffeine-for-stronger-hair-300-ml" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-shampoo-with-pea-protein-caffeine-for-stronger-hair-300-ml</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>412</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>66</td>
+      <td class="url"><a href="https://bblunt.com/products/hair-fall-control-trio" target="_blank" rel="noopener">https://bblunt.com/products/hair-fall-control-trio</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-trio" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/hair-fall-control-trio</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>414</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>67</td>
+      <td class="url"><a href="https://bblunt.com/products/high-shine-conditioning-hair-colour-coffee-natural-brown-shade-4-31" target="_blank" rel="noopener">https://bblunt.com/products/high-shine-conditioning-hair-colour-coffee-natural-brown-shade-4-31</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/high-shine-conditioning-hair-colour-coffee-natural-brown-shade-4-31" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/high-shine-conditioning-hair-colour-coffee-natural-brown-shade-4-31</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>731</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>68</td>
+      <td class="url"><a href="https://bblunt.com/products/hot-shot-heat-protection-mist-with-grapeseed-oil-provitamin-b5-150-ml" target="_blank" rel="noopener">https://bblunt.com/products/hot-shot-heat-protection-mist-with-grapeseed-oil-provitamin-b5-150-ml</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/hot-shot-heat-protection-mist-with-grapeseed-oil-provitamin-b5-150-ml" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/hot-shot-heat-protection-mist-with-grapeseed-oil-provitamin-b5-150-ml</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>488</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>69</td>
+      <td class="url"><a href="https://bblunt.com/products/intense-moisture-conditioner-with-vitamin-e-jojoba-for-dry-frizzy-hair-250-g" target="_blank" rel="noopener">https://bblunt.com/products/intense-moisture-conditioner-with-vitamin-e-jojoba-for-dry-frizzy-hair-250-g</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/intense-moisture-conditioner-with-vitamin-e-jojoba-for-dry-frizzy-hair-250-g" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/intense-moisture-conditioner-with-vitamin-e-jojoba-for-dry-frizzy-hair-250-g</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>660</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>70</td>
+      <td class="url"><a href="https://bblunt.com/products/intense-moisture-hair-mask-with-jojoba-oil-vitamin-e-for-nourished-shiny-hair-250-g" target="_blank" rel="noopener">https://bblunt.com/products/intense-moisture-hair-mask-with-jojoba-oil-vitamin-e-for-nourished-shiny-hair-250-g</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/intense-moisture-hair-mask-with-jojoba-oil-vitamin-e-for-nourished-shiny-hair-250-g" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/intense-moisture-hair-mask-with-jojoba-oil-vitamin-e-for-nourished-shiny-hair-250-g</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>997</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>71</td>
+      <td class="url"><a href="https://bblunt.com/products/intense-moisture-hair-serum-with-vitamin-e-jojoba-oil-for-30x-frizz-reduction-for-upto-72-hours-70-ml" target="_blank" rel="noopener">https://bblunt.com/products/intense-moisture-hair-serum-with-vitamin-e-jojoba-oil-for-30x-frizz-reduction-for-upto-72-hours-70-ml</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/intense-moisture-hair-serum-with-vitamin-e-jojoba-oil-for-30x-frizz-reduction-for-upto-72-hours-70-ml" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/intense-moisture-hair-serum-with-vitamin-e-jojoba-oil-for-30x-frizz-reduction-for-upto-72-hours-70-ml</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>290</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>72</td>
+      <td class="url"><a href="https://bblunt.com/products/intense-moisture-heat-hair-spa-mask-with-jojoba-oil-vitamin-e-for-salon-like-hair-spa-at-home-70-g" target="_blank" rel="noopener">https://bblunt.com/products/intense-moisture-heat-hair-spa-mask-with-jojoba-oil-vitamin-e-for-salon-like-hair-spa-at-home-70-g</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/intense-moisture-heat-hair-spa-mask-with-jojoba-oil-vitamin-e-for-salon-like-hair-spa-at-home-70-g" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/intense-moisture-heat-hair-spa-mask-with-jojoba-oil-vitamin-e-for-salon-like-hair-spa-at-home-70-g</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>477</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>73</td>
+      <td class="url"><a href="https://bblunt.com/products/intense-moisture-heat-hair-spa-mask-with-jojoba-oil-vitamin-e-for-salon-like-hair-spa-at-home-70-g-pack-of-2" target="_blank" rel="noopener">https://bblunt.com/products/intense-moisture-heat-hair-spa-mask-with-jojoba-oil-vitamin-e-for-salon-like-hair-spa-at-home-70-g-pack-of-2</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/intense-moisture-heat-hair-spa-mask-with-jojoba-oil-vitamin-e-for-salon-like-hair-spa-at-home-70-g-pack-of-2" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/intense-moisture-heat-hair-spa-mask-with-jojoba-oil-vitamin-e-for-salon-like-hair-spa-at-home-70-g-pack-of-2</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>591</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>74</td>
+      <td class="url"><a href="https://bblunt.com/products/intense-moisture-shampoo-conditioner-power-duo" target="_blank" rel="noopener">https://bblunt.com/products/intense-moisture-shampoo-conditioner-power-duo</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/intense-moisture-shampoo-conditioner-power-duo" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/intense-moisture-shampoo-conditioner-power-duo</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>476</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>75</td>
+      <td class="url"><a href="https://bblunt.com/products/intense-moisture-shampoo-with-jojoba-and-vitamin-e-for-dry-frizzy-hair-300-ml" target="_blank" rel="noopener">https://bblunt.com/products/intense-moisture-shampoo-with-jojoba-and-vitamin-e-for-dry-frizzy-hair-300-ml</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/intense-moisture-shampoo-with-jojoba-and-vitamin-e-for-dry-frizzy-hair-300-ml" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/intense-moisture-shampoo-with-jojoba-and-vitamin-e-for-dry-frizzy-hair-300-ml</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1002</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>76</td>
+      <td class="url"><a href="https://bblunt.com/products/no-hair-fall-kit" target="_blank" rel="noopener">https://bblunt.com/products/no-hair-fall-kit</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/products/no-hair-fall-kit" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/products/no-hair-fall-kit</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>374</td>
+    </tr>
+    
+    <tr data-result="PASS">
+      <td>77</td>
+      <td class="url"><a href="https://style.bblunt.com/" target="_blank" rel="noopener">https://style.bblunt.com/</a></td>
+      <td class="url">
+        
+          <a href="https://prod-bblunt-v4.gokwik.in/" target="_blank" rel="noopener">https://prod-bblunt-v4.gokwik.in/</a>
+          
+        
+      </td>
+      <td class="status">200</td>
+      <td><span class="pill pass">PASS</span></td>
+      <td class="reason">OK</td>
+      <td>1078</td>
+    </tr>
+    
+  </tbody>
+</table>
+
+<footer>URL Endpoint Parity Checker &middot; self-contained HTML report</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('tbody tr');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      rows.forEach(row => {
+        if (filter === 'ALL' || row.dataset.result === filter) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

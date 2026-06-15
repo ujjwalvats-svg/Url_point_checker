@@ -1,0 +1,64 @@
+{% extends "base.html.j2" %}
+
+{% block title %}Run #{{ run.id }} · URL Endpoint Parity Checker{% endblock %}
+
+{% set auto_refresh = 3 if run.status in ('pending', 'running') else 0 %}
+
+{% block content %}
+<section class="card-box">
+  <h2 style="margin-top:0">
+    Run #{{ run.id }}
+    <span class="pill {{ run.status }}" style="margin-left:8px;font-size:11px;">{{ run.status }}</span>
+  </h2>
+  <div class="meta-line">
+    Created: <code>{{ run.created_at }}</code><br>
+    Source: <code>{{ run.source_base }}</code><br>
+    Target: <code>{{ run.target_base }}</code>
+  </div>
+</section>
+
+{% if run.status in ('pending', 'running') %}
+  <div class="running-banner">
+    Checks are running… this page refreshes every 3 seconds. You can leave it open or come back to it from the dashboard.
+  </div>
+{% elif run.status == 'error' %}
+  <div class="errors">
+    <strong>Run failed.</strong>
+    <pre style="white-space:pre-wrap;font-size:12px;margin:8px 0 0;">{{ run.error_message or 'Unknown error' }}</pre>
+  </div>
+{% elif run.status == 'done' %}
+  {% if mismatched_count %}
+    <div class="warning-banner">
+      Note: {{ mismatched_count }} URL(s) in this run did not start with the source base
+      <code>{{ run.source_base }}</code>. They were still checked against the target host.
+    </div>
+  {% endif %}
+
+  {% with total=run.total, passed=run.passed, failed=run.failed, results=results %}
+    {% include "_report_partial.html.j2" %}
+  {% endwith %}
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if run.status == 'done' %}
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('table.report tbody tr');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      rows.forEach(row => {
+        if (filter === 'ALL' || row.dataset.result === filter) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+{% endif %}
+{% endblock %}

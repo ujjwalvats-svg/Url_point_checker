@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>URL Endpoint Parity Report</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    color: #1f2a37;
+  }
+  header {
+    background: #111827;
+    color: #f9fafb;
+    padding: 24px 32px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 20px; }
+  header .meta { font-size: 13px; opacity: 0.85; line-height: 1.6; }
+  .summary {
+    display: flex;
+    gap: 16px;
+    padding: 20px 32px;
+    flex-wrap: wrap;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    margin: 0;
+  }
+  .card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px 20px;
+    min-width: 120px;
+  }
+  .card .label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card .value { font-size: 22px; font-weight: 600; margin-top: 2px; }
+  .card.pass .value { color: #047857; }
+  .card.fail .value { color: #b91c1c; }
+  .card.rate .value { color: #1d4ed8; }
+  .filters {
+    padding: 14px 32px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    gap: 8px;
+    margin: 0;
+  }
+  .filter-btn {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .filter-btn.active { background: #111827; color: #fff; border-color: #111827; }
+  table.report { width: 100%; border-collapse: collapse; background: #fff; }
+  table.report th, table.report td { padding: 10px 14px; text-align: left; font-size: 13px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+  table.report th { background: #f9fafb; font-weight: 600; position: sticky; top: 0; }
+  td.url { word-break: break-all; max-width: 380px; }
+  td.url a { color: #1d4ed8; text-decoration: none; }
+  td.url a:hover { text-decoration: underline; }
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .pill.pass { background: #d1fae5; color: #047857; }
+  .pill.fail { background: #fee2e2; color: #b91c1c; }
+  tr[data-result="FAIL"] td { background: #fef2f2; }
+  tr.hidden { display: none; }
+  td.reason { color: #374151; }
+  td.status { font-family: ui-monospace, monospace; }
+  footer { padding: 18px 32px; font-size: 12px; color: #6b7280; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>URL Endpoint Parity Report</h1>
+  <div class="meta">
+    Generated: {{ generated_at }}<br>
+    Target base: <code>{{ target_base }}</code><br>
+    Input file: <code>{{ input_path }}</code>
+  </div>
+</header>
+
+{% include "_report_partial.html.j2" %}
+
+<footer>URL Endpoint Parity Checker &middot; self-contained HTML report</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('tbody tr');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      rows.forEach(row => {
+        if (filter === 'ALL' || row.dataset.result === filter) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
